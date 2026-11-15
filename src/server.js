@@ -31,8 +31,7 @@ app.use(
     origin: process.env.BASE_URL || "*",
     methods: ["GET", "POST", "PUT", "DELETE"],
     credentials: true,
-    allowedHeaders: ["Content-Type", "Authorization"],
-    optionsSuccessStatus: 200
+    allowedHeaders: ["Content-Type", "Authorization"],    
   })
 );
 

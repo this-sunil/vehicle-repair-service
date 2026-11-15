@@ -5,7 +5,7 @@ import { verifyToken } from "../middleware/verifyToken.js";
 import { loginLimiter, writeLimiter } from "../middleware/security.js";
 const router=express.Router();
 router.post("/login",loginLimiter,upload.none(),loginController);
-router.post("/register",verifyToken,writeLimiter,upload.none(),registerController);
+router.post("/register",writeLimiter,upload.none(),registerController);
 router.post("/getProfile",verifyToken,upload.none(),fetchProfileController);
 router.delete("/deleteUserById",verifyToken,writeLimiter,upload.none(),deleteUserController);
 router.post("/updateProfile",verifyToken,writeLimiter,upload.single('photo'),updateProfileController);

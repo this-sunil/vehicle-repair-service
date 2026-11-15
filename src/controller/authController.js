@@ -3,6 +3,7 @@ import bcrypt from "bcrypt";
 import { generateToken } from "../middleware/verifyToken.js";
 import { isAccountLocked, recordLoginFailure, resetLoginFailures } from "../middleware/security.js";
 import { logActivity } from "./activityController.js";
+import { log } from "console";
 
 const createAdmin = async () => {
   try {
@@ -73,12 +74,7 @@ export const loginController = async (req, res) => {
         msg: "User doesn't exists !!!",
       });
     }
-    if (rows[0].role !== "admin") {
-      return res.status(403).json({
-        status: false,
-        msg: "Only admin accounts can access this panel !!!",
-      });
-    }
+    
     const isMatch = await bcrypt.compare(pass, rows[0].pass);
 
     if (!isMatch) {
@@ -116,18 +112,15 @@ export const registerController = async (req, res) => {
   const role = "user";
   try {
     // Admin-only: user creation is restricted to authenticated admins
-    if (!req.user || req.user.role !== "admin") {
-      return res.status(403).json({
-        status: false,
-        msg: "Only admins can create users !!!",
-      });
-    }
+    
     const checkQuery = `SELECT * FROM users WHERE phone=$1`;
     const result = await pool.query(checkQuery, [phone]);
-    if (result.rows.length > 0) {
+    if (result.rows.length > 0 ) {
+      console.log(`${result.rowCount}`);
       return res.status(400).json({
+
         status: false,
-        msg: "User Already Exist !!!",
+        msg: `User Already Exist !!!`,
       });
     }
     const photo = req.file ? req.file.filename : "";
@@ -154,7 +147,7 @@ export const registerController = async (req, res) => {
       result: rows[0],
     });
   } catch (error) {
-    console.log(`Error in register controller=>${error}`);
+    console.log(`Error in register controller=>${error.message}`);
     return res.status(500).json({
       status: false,
       msg: `Internal Server Error ${error}`,

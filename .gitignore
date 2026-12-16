@@ -4,3 +4,7 @@ public.key
 .env
 
 src/firebase.json
+
+# Netlify build output and local state
+dist-netlify/
+.netlify/

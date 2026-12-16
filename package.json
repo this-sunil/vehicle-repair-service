@@ -6,7 +6,8 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 0",
     "start": "nodemon src/server.js",
-    "build:css": "npx --yes tailwindcss@3.4.17 -i src/tailwind/admin.css -o src/public/css/admin.css --minify"
+    "build:css": "npx --yes tailwindcss@3.4.17 -i src/tailwind/admin.css -o src/public/css/admin.css --minify",
+    "build:netlify": "npm run build:css && node scripts/build-netlify.js"
   },
   "keywords": [],
   "author": "",

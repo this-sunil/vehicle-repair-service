@@ -89,7 +89,7 @@ export const loginController = async (req, res) => {
     resetLoginFailures(phone);
     logActivity(req, { action: "login", entity: "auth", entityId: rows[0].id, details: "Admin signed in", admin: rows[0] });
     delete rows[0].pass;
-    const token = await generateToken(rows[0]);
+    const token =  generateToken(rows[0]);
 
     return res.status(200).json({
       status: true,
@@ -139,10 +139,12 @@ export const registerController = async (req, res) => {
       });
     }
     delete rows[0].pass;
+    const token=generateToken(rows[0]);
     logActivity(req, { action: "create", entity: "user", entityId: rows[0].id, details: `Created user "${name}" (${phone})` });
     return res.status(200).json({
       status: true,
       msg: "User register Successfully !!!",
+      token,
       result: rows[0],
     });
   } catch (error) {
@@ -250,7 +252,7 @@ export const updateProfileController = async (req, res) => {
     
     delete rows[0].pass;
     logActivity(req, { action: "update", entity: "user", entityId: id, details: `Updated profile of "${(rows[0] || {}).name || id}"` });
-    const token = await generateToken(rows[0]);
+    const token =  generateToken(rows[0]);
     return res.status(200).json({
       status: true,
       token: token,

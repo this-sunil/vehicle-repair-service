@@ -21,13 +21,7 @@ export const tokenController = async (req, res) => {
       });
     }
 
-    // Admin-only project: tokens are only minted for admin accounts
-    if (rows[0].role !== "admin") {
-      return res.status(403).json({
-        status: false,
-        msg: "Only admin accounts can request tokens !!!",
-      });
-    }
+   
 
     const token = generateToken(rows[0]);
     return res.status(200).json({

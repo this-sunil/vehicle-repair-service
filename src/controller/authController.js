@@ -3,7 +3,6 @@ import bcrypt from "bcrypt";
 import { generateToken } from "../middleware/verifyToken.js";
 import { isAccountLocked, recordLoginFailure, resetLoginFailures } from "../middleware/security.js";
 import { logActivity } from "./activityController.js";
-import { log } from "console";
 
 const createAdmin = async () => {
   try {
